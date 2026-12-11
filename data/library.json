@@ -73,11 +73,11 @@
   ],
   "stats": {
     "science-big-idea-10-11": {
-      "played": 0,
-      "best": null,
-      "last": null,
+      "played": 1,
+      "best": 3,
+      "last": 3,
       "perfect": 0
     }
   },
-  "updatedAt": 0
+  "updatedAt": 1796992986954
 }
