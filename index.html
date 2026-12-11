@@ -83,8 +83,8 @@
   button{font-family:inherit; min-height:48px; cursor:pointer}
   .wrap{max-width:760px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;min-height:0}
   /* Top strip */
-  .top-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-  .top-actions{display:flex;align-items:center;gap:8px}
+  .top-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .sound-btn{font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:999px;min-height:36px;line-height:1;display:inline-flex;align-items:center;gap:6px}
   .sound-btn[aria-pressed="false"]{opacity:.75}
   .share-btn{font-size:13px;font-weight:800;color:#101828;background:var(--yellow);border:1.5px solid #101828;padding:8px 14px;border-radius:999px;min-height:36px;line-height:1;display:inline-flex;align-items:center;gap:7px;box-shadow:2px 2px 0 #101828}
@@ -107,6 +107,47 @@
   .help-sheet li{margin-bottom:2px}
   .help-sheet li strong,.help-sheet p strong{color:var(--ink)}
   .help-share-icon{display:inline-block;width:15px;height:15px;vertical-align:-2px;color:var(--teal)}
+
+  /* GitHub cloud sync */
+  .gh-btn{font-size:13px;font-weight:800;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);padding:8px 12px;border-radius:999px;min-height:36px;line-height:1;display:inline-flex;align-items:center;gap:7px}
+  .gh-btn svg{width:16px;height:16px;flex:none}
+  .gh-btn .gh-dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:none}
+  .gh-btn.is-on .gh-dot{background:#12b76a}
+  .gh-btn.is-busy .gh-dot{background:#f59e0b}
+  .gh-btn.is-error .gh-dot{background:var(--red)}
+  .sync-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;flex:none}
+  .sync-bar-text{flex:1;min-width:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+  .sync-bar-text strong{color:var(--ink)}
+  .sync-bar-text a{color:var(--teal);font-weight:700;word-break:break-all}
+  .sync-now-btn{flex:none;background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13.5px;min-height:40px}
+  .sync-now-btn:disabled{opacity:.5}
+  .sync-overlay{position:fixed;inset:0;background:rgba(11,18,32,.58);z-index:85;display:flex;align-items:flex-start;justify-content:center;padding:14px 12px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .sync-sheet{background:var(--surface);color:var(--ink);width:100%;max-width:540px;border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:auto 0}
+  .sync-sheet h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+  .sync-sheet h3{margin:16px 0 6px;font-size:15px;font-weight:800}
+  .sync-sheet p,.sync-sheet li{font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .sync-sheet p{margin:0 0 8px}
+  .sync-sheet ol{margin:0;padding-left:19px}
+  .sync-sheet li{margin-bottom:3px}
+  .sync-sheet li strong,.sync-sheet p strong{color:var(--ink)}
+  .sync-sheet a{color:var(--teal);font-weight:700}
+  .sync-status-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;background:var(--surface-2)}
+  .sync-status-box.ok{border-color:var(--green-line);background:var(--green-bg)}
+  .sync-status-box.err{border-color:var(--red-line);background:var(--red-bg)}
+  .sync-field{margin-top:12px}
+  .sync-field label{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+  .sync-field input{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+  .sync-field input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.sync-grid{grid-template-columns:1fr}}
+  .sync-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media(max-width:520px){.sync-actions{grid-template-columns:1fr}}
+  .btn-gh-connect{background:#101828;color:#fff;border:2px solid #101828;border-radius:12px;padding:14px;font-size:15px;font-weight:800;min-height:52px}
+  @media (prefers-color-scheme: dark){.btn-gh-connect{background:var(--yellow);color:#101828;border-color:var(--yellow)}}
+  .btn-gh-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:15px;font-weight:700;min-height:52px}
+  .link-copy-row{display:flex;gap:8px;margin-top:8px}
+  .link-copy-row input{flex:1;min-width:0;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+  .link-copy-btn{flex:none;background:var(--yellow);color:#101828;border:1.5px solid #101828;border-radius:10px;padding:11px 14px;font-weight:800;font-size:13.5px;min-height:44px}
 
   /* Hero / title */
   .hero{
@@ -455,6 +496,7 @@
   <div class="top-strip" id="topStrip">
     <div class="top-actions">
       <button id="shareBtn" class="share-btn" type="button" aria-label="Share this game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7l4-4 4 4"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg> Share</button>
+      <button id="ghBtn" class="gh-btn" type="button" aria-label="GitHub cloud sync" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="gh-dot" id="ghDot" aria-hidden="true"></span><span id="ghBtnLabel">GitHub</span></button>
       <button id="helpBtn" class="help-btn" type="button" aria-label="Help — how to share and install this game" aria-haspopup="dialog">?</button>
     </div>
     <button id="soundToggle" class="sound-btn" aria-pressed="true" aria-label="Toggle sound effects">🔊 Sound: On</button>
@@ -464,6 +506,10 @@
   <section id="startScreen">
     <div class="hero">
       <h1>Luke's Vocab Game</h1>
+    </div>
+    <div class="sync-bar" id="syncBar">
+      <div class="sync-bar-text" id="syncBarText"><strong>Cloud sync is off.</strong> Connect GitHub so quizzes &amp; scores are the same on every device.</div>
+      <button class="sync-now-btn" id="syncNowBtn" type="button">Set up</button>
     </div>
     <div class="quiz-list" id="quizList" aria-label="Your quizzes"></div>
 
@@ -582,7 +628,9 @@
       <button class="help-close" id="helpCloseBtn" type="button" aria-label="Close help">&times;</button>
     </div>
     <h3>Share this game</h3>
-    <p>Tap <strong>Share</strong> at the top of the game and pick Mail, Messages, or any app to send it.</p>
+    <p>Tap <strong>Share</strong> at the top of the game and pick Mail, Messages, or any app to send it. The game&rsquo;s address on GitHub Pages is <strong>liquix96.github.io/lukes-vocab-game</strong>.</p>
+    <h3>Cloud sync (GitHub)</h3>
+    <p>Tap <strong>GitHub</strong> at the top and connect once on each device. Quizzes and scores then save to the <strong>Liquix96/lukes-vocab-game</strong> repository and stay the same everywhere. Without it, quizzes and scores stay on that one device only.</p>
     <h3>Install on iPhone / iPad</h3>
     <ol>
       <li>Open the game link in <strong>Safari</strong>.</li>
@@ -591,6 +639,65 @@
     </ol>
     <h3>Android &amp; laptop</h3>
     <p>On <strong>Android</strong>, open it in Chrome and choose <strong>&ldquo;Install app&rdquo;</strong> from the &#8942; menu. On a <strong>laptop</strong>, just open the link in the browser — Chrome and Edge also offer an install icon in the address bar.</p>
+  </div>
+</div>
+
+<!-- GITHUB CLOUD SYNC — overlay panel. Quizzes + scores sync to
+     data/library.json in the GitHub repo via the GitHub API. Sign-in is a
+     fine-grained personal access token pasted by the player: a public
+     static page has no server to run a full OAuth callback, and no token
+     is ever baked into this file. -->
+<div class="sync-overlay hidden" id="syncOverlay" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+  <div class="sync-sheet">
+    <div class="help-sheet-head">
+      <h2 id="syncTitle">GitHub cloud sync</h2>
+      <button class="help-close" id="syncCloseBtn" type="button" aria-label="Close GitHub sync">&times;</button>
+    </div>
+    <p style="margin-top:10px">One shared game, everywhere. Quizzes and scores save to a data file in your GitHub repository, so the iPhone, iPad and laptop all see the same quizzes and the same scores.</p>
+    <div class="sync-status-box" id="syncStatusBox" role="status" aria-live="polite">Not connected yet.</div>
+
+    <h3>Shareable cloud link</h3>
+    <p>This is the game&rsquo;s address on GitHub Pages for the <strong>Liquix96/lukes-vocab-game</strong> repo. Once Pages is publishing from that repo, the game opens there directly — email it, text it, or install it to a Home Screen. Use the <strong>Share</strong> button at the top of the game to send it:</p>
+    <p><a href="https://liquix96.github.io/lukes-vocab-game/" target="_blank" rel="noopener"><strong>liquix96.github.io/lukes-vocab-game</strong></a></p>
+
+    <div id="syncConnectForm">
+      <h3>Connect this device</h3>
+      <p>GitHub requires a sign-in key to let this page <em>save</em> back to the repo (reading is public, saving is not — and a key baked into a public page would be found and revoked by GitHub automatically). Create one free, fine-grained key that can only touch this one repository:</p>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> and sign in as <strong>Liquix96</strong>.</li>
+        <li>Name it <strong>Vocab Game</strong>. Under <strong>Repository access</strong> pick <strong>Only select repositories → lukes-vocab-game</strong>.</li>
+        <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>. Leave everything else alone.</li>
+        <li>Tap <strong>Generate token</strong>, copy it, and paste it below. Do this once on each device you want synced.</li>
+      </ol>
+      <div class="sync-field">
+        <label for="ghTokenInput">GitHub access token (starts with github_pat_)</label>
+        <input id="ghTokenInput" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="sync-grid">
+        <div class="sync-field">
+          <label for="ghOwnerInput">GitHub username</label>
+          <input id="ghOwnerInput" type="text" value="Liquix96" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="sync-field">
+          <label for="ghRepoInput">Repository</label>
+          <input id="ghRepoInput" type="text" value="lukes-vocab-game" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>
+      <p style="margin-top:10px">The token is kept only in this browser on this device — it is never part of the game code and never sent anywhere except GitHub. Only connect on your own devices. Anyone who wants to <em>play</em> just uses the link above; only devices that should <em>save</em> quizzes and scores need a token.</p>
+      <div class="sync-actions">
+        <button class="btn-gh-connect" id="ghConnectBtn" type="button">Connect &amp; Sync</button>
+        <button class="btn-gh-ghost" id="ghCancelBtn" type="button">Not now</button>
+      </div>
+    </div>
+
+    <div id="syncConnectedForm" class="hidden">
+      <h3>Connected</h3>
+      <p id="syncConnectedText">Sync is on for this device.</p>
+      <div class="sync-actions">
+        <button class="btn-gh-connect" id="ghSyncNowBtn" type="button">Sync now</button>
+        <button class="btn-gh-ghost" id="ghDisconnectBtn" type="button">Disconnect this device</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -672,12 +779,280 @@ function loadLibrary(){
   return lib;
 }
 let library = loadLibrary();
-function saveLibrary(){ persistLib(library); }
+if(!Number.isFinite(library.updatedAt)) library.updatedAt = 0;
+function saveLibrary(){
+  library.updatedAt = Date.now();
+  persistLib(library);
+  // Push the change to GitHub too, when this device is connected.
+  // scheduleGhSync is defined in the GitHub sync section below and
+  // quietly does nothing until a token is connected.
+  try{ scheduleGhSync(); }catch(e){ /* sync not ready yet — local save already done */ }
+}
 function statsFor(id){
   if(!library.stats[id]) library.stats[id] = blankStats();
   return library.stats[id];
 }
 function findQuiz(id){ return library.quizzes.find(q => q.id === id) || null; }
+
+// ---- GitHub cloud sync ----
+// Quizzes + stats live in data/library.json inside the GitHub repo and are
+// read/written through the GitHub Contents API. Reading the published file
+// needs no sign-in; writing needs the player's own fine-grained token,
+// pasted in the sync panel and kept only in this browser (same local
+// storage the game already uses for the library itself). No token is ever
+// part of this file — GitHub revokes tokens it finds in public code.
+const GH_CFG_KEY = 'lukeVocabGhConfigV1';
+const GH_TOKEN_KEY = 'lukeVocabGhTokenV1';
+const GH_SHARE_LINK = 'https://liquix96.github.io/lukes-vocab-game/';
+const gh = {
+  token: '', owner: 'Liquix96', repo: 'lukes-vocab-game',
+  path: 'data/library.json', branch: 'main',
+  sha: null, login: '', status: 'off', lastSync: 0, busy: false
+};
+let ghSyncTimer = null;
+let ghPushQueued = false;
+
+function loadGhSettings(){
+  try{
+    const raw = window.localStorage.getItem(GH_CFG_KEY);
+    if(raw){
+      const cfg = JSON.parse(raw);
+      if(cfg && cfg.owner) gh.owner = String(cfg.owner);
+      if(cfg && cfg.repo) gh.repo = String(cfg.repo);
+    }
+    gh.token = window.localStorage.getItem(GH_TOKEN_KEY) || '';
+  }catch(e){ /* storage unavailable — sync stays off this visit */ }
+}
+function saveGhSettings(){
+  try{
+    window.localStorage.setItem(GH_CFG_KEY, JSON.stringify({ owner: gh.owner, repo: gh.repo }));
+    if(gh.token) window.localStorage.setItem(GH_TOKEN_KEY, gh.token);
+    else window.localStorage.removeItem(GH_TOKEN_KEY);
+  }catch(e){ /* in-memory only this visit */ }
+}
+function ghApiBase(){
+  return 'https://api.github.com/repos/' + encodeURIComponent(gh.owner) + '/' + encodeURIComponent(gh.repo);
+}
+function ghHeaders(){
+  return {
+    'Authorization': 'Bearer ' + gh.token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+function utf8ToBase64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const CHUNK = 0x8000;
+  for(let i = 0; i < bytes.length; i += CHUNK){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(bin);
+}
+function base64ToUtf8(b64){
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+// Fetch the synced library from the repo. Returns {lib, sha} or null when
+// the file does not exist yet (first sync ever).
+async function ghFetchRemote(){
+  const url = ghApiBase() + '/contents/' + gh.path.split('/').map(encodeURIComponent).join('/') + '?ref=' + encodeURIComponent(gh.branch);
+  const res = await fetch(url, { headers: ghHeaders() });
+  if(res.status === 404) return null;
+  if(!res.ok) throw new Error('GitHub read failed (' + res.status + ')');
+  const data = await res.json();
+  gh.sha = data.sha || null;
+  const parsed = JSON.parse(base64ToUtf8(data.content || ''));
+  if(!parsed || !Array.isArray(parsed.quizzes)) throw new Error('The sync file in GitHub is not a vocab library.');
+  if(!parsed.stats || typeof parsed.stats !== 'object') parsed.stats = {};
+  if(!Number.isFinite(parsed.updatedAt)) parsed.updatedAt = 0;
+  return parsed;
+}
+async function ghPushRemote(libToPush){
+  const body = {
+    message: 'Sync vocab quizzes & scores from Luke\u2019s Vocab Game',
+    content: utf8ToBase64(JSON.stringify(libToPush, null, 2)),
+    branch: gh.branch
+  };
+  if(gh.sha) body.sha = gh.sha;
+  const url = ghApiBase() + '/contents/' + gh.path.split('/').map(encodeURIComponent).join('/');
+  let res = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()), body: JSON.stringify(body) });
+  if(res.status === 409 || res.status === 422){
+    // Someone (another device) saved first — refresh the sha and retry once.
+    const fresh = await ghFetchRemote();
+    if(fresh){ body.sha = gh.sha; res = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()), body: JSON.stringify(body) }); }
+  }
+  if(!res.ok) throw new Error('GitHub save failed (' + res.status + ')');
+  const data = await res.json();
+  if(data && data.content && data.content.sha) gh.sha = data.content.sha;
+}
+// Union-merge two libraries so syncing never deletes a quiz or a score:
+// every quiz from either side survives; per-quiz stats keep the best of both.
+function mergeLibraries(localLib, remoteLib){
+  const byId = {};
+  const order = [];
+  function addQuiz(q, prefer){
+    if(!q || !q.id) return;
+    if(!byId[q.id]){ byId[q.id] = q; order.push(q.id); return; }
+    const existing = byId[q.id];
+    const a = JSON.stringify(existing.words || []);
+    const b = JSON.stringify(q.words || []);
+    if(a !== b && prefer) byId[q.id] = q;
+  }
+  (remoteLib.quizzes || []).forEach(q => addQuiz(q, false));
+  (localLib.quizzes || []).forEach(q => addQuiz(q, localLib.updatedAt >= remoteLib.updatedAt));
+  const mergedStats = {};
+  const ids = {};
+  Object.keys(remoteLib.stats || {}).forEach(k => { ids[k] = 1; });
+  Object.keys(localLib.stats || {}).forEach(k => { ids[k] = 1; });
+  Object.keys(ids).forEach(id => {
+    const hasA = !!((localLib.stats || {})[id]);
+    const hasB = !!((remoteLib.stats || {})[id]);
+    const a = (localLib.stats || {})[id] || blankStats();
+    const b = (remoteLib.stats || {})[id] || blankStats();
+    // "Last score" comes from whichever side actually has stats for this
+    // quiz and saved most recently — never from a blank placeholder.
+    const newer = !hasA ? b : (!hasB ? a : (localLib.updatedAt >= remoteLib.updatedAt ? a : b));
+    mergedStats[id] = {
+      played: Math.max(a.played || 0, b.played || 0),
+      best: (a.best === null || a.best === undefined) ? (b.best === undefined ? null : b.best) : ((b.best === null || b.best === undefined) ? a.best : Math.max(a.best, b.best)),
+      last: newer.last === undefined ? null : newer.last,
+      perfect: Math.max(a.perfect || 0, b.perfect || 0)
+    };
+  });
+  return { quizzes: order.map(id => byId[id]), stats: mergedStats, updatedAt: Math.max(localLib.updatedAt || 0, remoteLib.updatedAt || 0) };
+}
+function librariesEqual(a, b){
+  return JSON.stringify({ q: a.quizzes, s: a.stats }) === JSON.stringify({ q: b.quizzes, s: b.stats });
+}
+function setGhStatus(status, detail){
+  gh.status = status;
+  const btn = document.getElementById('ghBtn');
+  const label = document.getElementById('ghBtnLabel');
+  const barText = document.getElementById('syncBarText');
+  const barBtn = document.getElementById('syncNowBtn');
+  const box = document.getElementById('syncStatusBox');
+  if(btn){
+    btn.classList.toggle('is-on', status === 'on');
+    btn.classList.toggle('is-busy', status === 'busy');
+    btn.classList.toggle('is-error', status === 'error');
+  }
+  if(label) label.textContent = status === 'on' && gh.login ? gh.login : 'GitHub';
+  const when = gh.lastSync ? new Date(gh.lastSync).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+  if(barText){
+    if(status === 'on') barText.innerHTML = '<strong>Cloud sync is on' + (gh.login ? ' (' + escapeHtml(gh.login) + ')' : '') + '.</strong> Quizzes &amp; scores save to GitHub' + (when ? ' — last synced ' + escapeHtml(when) : '') + '. Play anywhere: <a href="' + GH_SHARE_LINK + '">' + escapeHtml(GH_SHARE_LINK.replace('https://', '')) + '</a>';
+    else if(status === 'busy') barText.innerHTML = '<strong>Syncing with GitHub…</strong> ' + escapeHtml(detail || '');
+    else if(status === 'error') barText.innerHTML = '<strong>Sync needs attention.</strong> ' + escapeHtml(detail || 'Tap GitHub at the top to reconnect.') + ' Your quizzes &amp; scores are still saved on this device.';
+    else barText.innerHTML = '<strong>Cloud sync is off.</strong> Connect GitHub so quizzes &amp; scores are the same on every device.';
+  }
+  if(barBtn){
+    barBtn.textContent = status === 'on' ? 'Sync now' : (status === 'busy' ? 'Syncing…' : 'Set up');
+    barBtn.disabled = status === 'busy';
+  }
+  if(box){
+    box.classList.remove('ok', 'err');
+    if(status === 'on'){ box.classList.add('ok'); box.textContent = 'Connected' + (gh.login ? ' as ' + gh.login : '') + ' — syncing with ' + gh.owner + '/' + gh.repo + ' (' + gh.path + ')' + (when ? '. Last synced ' + when + '.' : '.'); }
+    else if(status === 'busy'){ box.textContent = 'Working… ' + (detail || ''); }
+    else if(status === 'error'){ box.classList.add('err'); box.textContent = detail || 'Something went wrong — check the token and try again.'; }
+    else box.textContent = 'Not connected yet. Paste a token below to turn sync on for this device.';
+  }
+  const connectForm = document.getElementById('syncConnectForm');
+  const connectedForm = document.getElementById('syncConnectedForm');
+  if(connectForm && connectedForm){
+    const connected = !!gh.token && status !== 'error';
+    connectForm.classList.toggle('hidden', connected);
+    connectedForm.classList.toggle('hidden', !connected);
+    if(connected){
+      const ct = document.getElementById('syncConnectedText');
+      if(ct) ct.textContent = 'This device saves quizzes & scores to ' + gh.owner + '/' + gh.repo + ' and picks up changes from your other devices each time it syncs.';
+    }
+  }
+}
+// Full sync cycle: pull the repo copy, merge it with this device's library,
+// keep the merged result locally, and push it back if it differs.
+async function ghSyncNow(){
+  if(!gh.token || gh.busy) return false;
+  gh.busy = true;
+  setGhStatus('busy', 'Fetching the latest quizzes & scores…');
+  try{
+    const remote = await ghFetchRemote();
+    if(remote){
+      const merged = mergeLibraries(library, remote);
+      const changedLocally = !librariesEqual(merged, library);
+      library = merged;
+      persistLib(library);
+      if(typeof renderHome === 'function') renderHome();
+      if(!librariesEqual(merged, remote)){
+        setGhStatus('busy', 'Saving this device\u2019s quizzes & scores…');
+        await ghPushRemote(merged);
+      }
+      if(changedLocally && typeof renderHome === 'function') renderHome();
+    } else {
+      // First sync ever: publish this device's library.
+      await ghPushRemote(library);
+    }
+    gh.lastSync = Date.now();
+    gh.busy = false;
+    setGhStatus('on');
+    return true;
+  }catch(err){
+    gh.busy = false;
+    setGhStatus('error', 'Sync failed: ' + (err && err.message ? err.message : 'network error') + '. Nothing was lost — everything is still saved on this device.');
+    return false;
+  }
+}
+// Push-only sync used after local changes (save/delete/finish a game).
+async function ghPushOnly(){
+  if(!gh.token || gh.busy){ if(gh.token) ghPushQueued = true; return; }
+  gh.busy = true;
+  setGhStatus('busy', 'Saving to GitHub…');
+  try{
+    // Re-check the remote sha first so a stale sha never blocks the save.
+    await ghFetchRemote().catch(() => null);
+    await ghPushRemote(library);
+    gh.lastSync = Date.now();
+    gh.busy = false;
+    setGhStatus('on');
+  }catch(err){
+    gh.busy = false;
+    setGhStatus('error', 'Could not save to GitHub: ' + (err && err.message ? err.message : 'network error') + '. Your changes are saved on this device and will retry on the next sync.');
+  }
+  if(ghPushQueued){ ghPushQueued = false; scheduleGhSync(); }
+}
+function scheduleGhSync(){
+  if(!gh.token) return;
+  if(ghSyncTimer) clearTimeout(ghSyncTimer);
+  ghSyncTimer = setTimeout(() => { ghSyncTimer = null; ghPushOnly(); }, 1200);
+}
+async function ghConnect(token, owner, repo){
+  gh.token = token; gh.owner = owner; gh.repo = repo; gh.sha = null;
+  setGhStatus('busy', 'Checking the sign-in with GitHub…');
+  try{
+    const res = await fetch('https://api.github.com/user', { headers: ghHeaders() });
+    if(res.status === 401) throw new Error('GitHub did not accept that token. Copy the full token (it starts with github_pat_) and try again.');
+    if(!res.ok) throw new Error('GitHub sign-in check failed (' + res.status + ')');
+    const me = await res.json();
+    gh.login = me && me.login ? String(me.login) : '';
+  }catch(err){
+    gh.token = '';
+    setGhStatus('error', err && err.message ? err.message : 'Could not reach GitHub.');
+    return false;
+  }
+  saveGhSettings();
+  const ok = await ghSyncNow();
+  if(!ok){
+    // Keep the token (sign-in itself worked) but surface the sync error.
+    setGhStatus('error', 'Signed in' + (gh.login ? ' as ' + gh.login : '') + ', but the first sync failed — the token may not have Contents read/write permission on ' + gh.owner + '/' + gh.repo + '. Your quizzes & scores are still saved on this device.');
+  }
+  return ok;
+}
+function ghDisconnect(){
+  gh.token = ''; gh.login = ''; gh.sha = null; gh.lastSync = 0;
+  saveGhSettings();
+  setGhStatus('off');
+}
 
 // ---- Screens ----
 const startScreen = document.getElementById('startScreen');
@@ -1492,6 +1867,73 @@ document.addEventListener('keydown', (e) => {
         openHelp();
       }
     });
+  }
+})();
+
+// ---- GitHub sync wiring ----
+(function initGhSync(){
+  loadGhSettings();
+  const ghBtn = document.getElementById('ghBtn');
+  const overlay = document.getElementById('syncOverlay');
+  const closeBtn = document.getElementById('syncCloseBtn');
+  const cancelBtn = document.getElementById('ghCancelBtn');
+  const connectBtn = document.getElementById('ghConnectBtn');
+  const disconnectBtn = document.getElementById('ghDisconnectBtn');
+  const syncNowBtn2 = document.getElementById('ghSyncNowBtn');
+  const barBtn = document.getElementById('syncNowBtn');
+  const tokenInput = document.getElementById('ghTokenInput');
+  const ownerInput = document.getElementById('ghOwnerInput');
+  const repoInput = document.getElementById('ghRepoInput');
+  if(ownerInput) ownerInput.value = gh.owner;
+  if(repoInput) repoInput.value = gh.repo;
+  let lastFocus = null;
+  function openSync(){
+    lastFocus = document.activeElement;
+    if(ownerInput) ownerInput.value = gh.owner;
+    if(repoInput) repoInput.value = gh.repo;
+    overlay.classList.remove('hidden');
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeSync(){
+    overlay.classList.add('hidden');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if(ghBtn) ghBtn.addEventListener('click', openSync);
+  if(closeBtn) closeBtn.addEventListener('click', closeSync);
+  if(cancelBtn) cancelBtn.addEventListener('click', closeSync);
+  if(overlay) overlay.addEventListener('click', (e) => { if(e.target === overlay) closeSync(); });
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && overlay && !overlay.classList.contains('hidden')) closeSync();
+  });
+  if(barBtn) barBtn.addEventListener('click', () => {
+    if(gh.token) ghSyncNow();
+    else openSync();
+  });
+  if(syncNowBtn2) syncNowBtn2.addEventListener('click', () => { ghSyncNow(); });
+  if(disconnectBtn) disconnectBtn.addEventListener('click', () => {
+    ghDisconnect();
+    if(tokenInput) tokenInput.value = '';
+  });
+  if(connectBtn) connectBtn.addEventListener('click', async () => {
+    const token = tokenInput ? tokenInput.value.trim() : '';
+    const owner = ownerInput && ownerInput.value.trim() ? ownerInput.value.trim() : 'Liquix96';
+    const repo = repoInput && repoInput.value.trim() ? repoInput.value.trim() : 'lukes-vocab-game';
+    if(!token){
+      setGhStatus('error', 'Paste the GitHub token first — step 4 above shows where it comes from.');
+      return;
+    }
+    connectBtn.disabled = true;
+    const ok = await ghConnect(token, owner, repo);
+    connectBtn.disabled = false;
+    if(ok && tokenInput) tokenInput.value = '';
+  });
+  // Initial state: connected devices pull the latest library right away so
+  // a quiz added on another device shows up here without any taps.
+  if(gh.token){
+    setGhStatus('on');
+    ghSyncNow();
+  } else {
+    setGhStatus('off');
   }
 })();
 
