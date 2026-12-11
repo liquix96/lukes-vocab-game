@@ -1,0 +1,83 @@
+{
+  "quizzes": [
+    {
+      "id": "science-big-idea-10-11",
+      "name": "Science Vocabulary — Big Idea #10 & #11",
+      "words": [
+        {
+          "term": "light",
+          "def": "a form of energy that travels in waves and can move through empty space where there is no air"
+        },
+        {
+          "term": "refraction",
+          "def": "the bending of light rays as they move from one material into another material"
+        },
+        {
+          "term": "reflection",
+          "def": "the bouncing back of light rays from a surface"
+        },
+        {
+          "term": "heat energy",
+          "def": "the energy of moving particles in a substance; also called thermal energy"
+        },
+        {
+          "term": "sound",
+          "def": "a form of energy produced by vibrating objects"
+        },
+        {
+          "term": "electricity (electrical)",
+          "def": "a form of energy that is produced when electrons move from one place to another place"
+        },
+        {
+          "term": "chemical energy",
+          "def": "energy involved in the reaction of molecules"
+        },
+        {
+          "term": "mechanical energy",
+          "def": "the energy of motion or position"
+        },
+        {
+          "term": "static electricity",
+          "def": "the buildup of electric charges on an object"
+        },
+        {
+          "term": "protons",
+          "def": "a particle in an atom that has a positive charge"
+        },
+        {
+          "term": "neutrons",
+          "def": "a particle in an atom that does not have a charge"
+        },
+        {
+          "term": "electrons",
+          "def": "a particle in an atom and has a negative charge"
+        },
+        {
+          "term": "electric (closed) circuit",
+          "def": "a complete pathway of conductors that electrons flow through"
+        },
+        {
+          "term": "switch",
+          "def": "a device that opens and closes an electric circuit to stop and start the flow of electrons"
+        },
+        {
+          "term": "insulator",
+          "def": "a material that does not let heat energy or electricity pass through it easily"
+        },
+        {
+          "term": "conductor",
+          "def": "a material that allows heat energy or electricity to pass through it easily"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "science-big-idea-10-11": {
+      "played": 0,
+      "best": null,
+      "last": null,
+      "perfect": 0
+    }
+  },
+  "updatedAt": 0
+}
